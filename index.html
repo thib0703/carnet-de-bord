@@ -173,6 +173,31 @@ nav button.on{color:var(--teal)}
 .pvb{padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg)}
 .pvb .round{width:46px;height:46px;font-size:22px}
 .chosen{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chosen span{background:var(--tealbg);color:var(--teal);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+#lt{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--p) 88%,#000);display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto}
+#lt[hidden]{display:none}
+.lt-in{width:100%;max-width:380px;text-align:center;color:#fff}
+.lt-t{font:600 28px/1.2 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.lt-h{opacity:.8;font-weight:700;margin:26px 0 0;transition:opacity .3s}
+.env{position:relative;width:min(320px,86vw);aspect-ratio:3/2;margin:190px auto 0;cursor:pointer;animation:wig 2.4s ease-in-out infinite}
+.env.open{animation:none;cursor:default}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-3deg)}82%{transform:rotate(3deg)}88%{transform:rotate(-2deg)}94%{transform:rotate(1deg)}}
+.eback{position:absolute;inset:0;border-radius:12px;background:color-mix(in srgb,var(--a) 40%,#fff)}
+.efront{position:absolute;inset:0;border-radius:12px;z-index:3;background:color-mix(in srgb,var(--a) 22%,#fff);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.flap{position:absolute;inset:0;z-index:4;background:color-mix(in srgb,var(--a) 55%,#fff);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:50% 0;transition:transform .55s ease,z-index 0s .27s;border-radius:12px 12px 0 0}
+.seal{position:absolute;left:50%;top:62%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--coral);z-index:5;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.paper{position:absolute;left:5%;right:5%;top:5%;height:92%;z-index:2;background:#fffdf7;color:#2a2622;border-radius:10px;padding:22px 20px 18px;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.18);transform:translateY(0);transition:transform .9s .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.06) 31px 32px)}
+.paper small{font-weight:800;font-size:12px;color:color-mix(in srgb,var(--a) 70%,#000);letter-spacing:.2px}
+.paper p{font:600 20px/1.45 Fraunces,Georgia,serif;margin:10px 0 0;flex:1;text-wrap:balance}
+.paper .sig{font-size:13px;color:#7a716a;font-weight:700;align-self:flex-end}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;transform:scale(.6)}
+.env.open .paper{transform:translateY(-86%)}
+#ltok{max-width:300px;margin:28px auto 0;display:block;background:#fff;color:var(--p);visibility:hidden;opacity:0;transition:opacity .4s 1.2s}
+#lt.done #ltok{visibility:visible;opacity:1}
+#lt.done .lt-h{opacity:0}
+.relire{background:rgba(255,255,255,.16);color:inherit;border:0;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.env{animation:none}.flap,.paper,.seal,#ltok{transition:none}}
 @media(prefers-reduced-motion:reduce){.big.pop{animation:none}.gauge i{transition:none}.sw2,.sw2::after{transition:none}}
 </style>
 </head>
@@ -195,6 +220,17 @@ nav button.on{color:var(--teal)}
   <button data-act="tab" data-v="semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mes bilans</button>
 </div></nav>
 <div class="toast" id="toast"></div>
+<div id="lt" hidden><div class="lt-in">
+  <p class="lt-t" id="ltt">Une lettre t'attend</p>
+  <div class="env" id="env" data-act="ltopen" role="button" aria-label="Ouvrir la lettre">
+    <div class="eback"></div>
+    <div class="paper"><small>La pensée du jour · <span id="ltd"></span></small><p id="ltp"></p></div>
+    <div class="efront"></div><div class="flap"></div>
+    <span class="seal"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 20s-7-4.3-8.9-8.6C1.7 8.2 3.7 4.6 7.1 4.6c2 0 3.4 1.1 4.1 2.3h1.6c.7-1.2 2.1-2.3 4.1-2.3 3.4 0 5.4 3.6 4 6.8C19 15.7 12 20 12 20z" fill="#fff"/></svg></span>
+  </div>
+  <p class="lt-h" id="lth">Touche l'enveloppe pour l'ouvrir</p>
+  <button class="primary" id="ltok" data-act="ltclose">Garder pour aujourd'hui</button>
+</div></div>
 <div id="ob" hidden><div class="in" id="obc"></div><div class="obf" id="obf"></div></div>
 <script>
 {
@@ -228,6 +264,7 @@ const FEATS=[['phrase','Pensée du jour','La phrase positive en haut de la journ
 const GROUPS=[['Ma journée',['phrase','rappel','humeur','sourire','objectifs','moi','bilan']],['Arrêter de fumer',['cig','cagnotte']],['Mon carnet',['pensees','libre','souvenir']],['Sport et motivation',['sport','badges']]];
 const FL=Object.fromEntries(FEATS.map(f=>[f[0],f]));
 let obs=0;
+const phrase=()=>PHRASES[Math.floor(today().getTime()/864e5)%PHRASES.length];
 const fixS=()=>{S.on=S.on||{};if(!THEMES[S.theme])S.theme='sarcelle';S.mode=S.mode||'auto'};fixS();
 const on=k=>S.on[k]!==false;
 function applyTheme(){const t=THEMES[S.theme],r=document.documentElement;r.style.setProperty('--p',t[1]);r.style.setProperty('--a',t[2]);
@@ -268,11 +305,11 @@ const V={
 jour(){
   const d=day();let tot=0;for(const k in S.days)tot+=S.days[k].cig||0;
   const nObj=S.objectifs.filter(o=>d.obj[o]).length;
-  const t=today(),isT=key(cur)===key(t),ph=PHRASES[Math.floor(t.getTime()/864e5)%PHRASES.length];
+  const t=today(),isT=key(cur)===key(t),ph=phrase();
   const late=isT&&new Date().getHours()>=20&&(d.bilan==null||!d.pens.some(p=>p.trim()));
   const sr=streak(),C=S.cagnotte,dispo=tot*S.prix-C.base,pc=C.montant>0?dispo/C.montant:0;
   const hum=(f,lab)=>`<div class="hrow"><b>${lab}</b><div class="hum">${HUM.map(([l,c],i)=>`<button class="${d[f]===i?'on':''}" style="${d[f]===i?'background:'+c:''}" data-act="hum" data-f="${f}" data-v="${i}">${l}</button>`).join('')}</div></div>`;
-  return `${isT?`<section data-f="phrase" class="card quote"><small>La pensée du jour</small><p>${ph}</p></section>`:''}
+  return `${isT?`<section data-f="phrase" class="card quote"><small>La pensée du jour</small><p>${ph}</p><button class="relire" data-act="ltshow">Relire ma lettre</button></section>`:''}
   ${late?`<section data-f="rappel" class="card remind"><p>La journée se termine : un petit moment pour ton bilan et tes pensées positives ?</p><button class="ghost" data-act="tab" data-v="carnet">Écrire mes pensées</button></section>`:''}
   <section data-f="cig" class="card">
     <div class="card-h"><h2>Cigarettes non fumées</h2><span class="pill c">+ ${eur(d.cig*S.prix)}</span></div>
@@ -479,6 +516,14 @@ function render(){
   checkBadges();
   renderOb();
 }
+function showLetter(opened){
+  const lt=$('lt'),env=$('env');$('ltp').textContent=phrase();
+  $('ltd').textContent=fmt(today(),{weekday:'long',day:'numeric',month:'long'});
+  env.classList.toggle('open',!!opened);lt.classList.toggle('done',!!opened);
+  $('ltt').textContent=opened?'Ta pensée du jour':"Une lettre t'attend";
+  lt.hidden=false;document.body.style.overflow='hidden';
+}
+function maybeLetter(){if(S.setup&&on('phrase')&&S.letter!==key(today())&&$('lt').hidden)showLetter(false)}
 function renderOb(){
   const ob=$('ob');if(S.setup){if(!ob.hidden){ob.hidden=true;document.body.style.overflow=''}return}
   ob.hidden=false;document.body.style.overflow='hidden';
@@ -523,9 +568,12 @@ document.addEventListener('click',e=>{
   if(a==='squick'){$('smin').value=v;return}
   if(a==='sadd'){const m=parseInt($('smin').value,10);if(!m||m<1){$('serr').textContent='Indique une durée en minutes.';return}
     d().sport.push({t:sel,min:m,note:$('snote').value.trim()});save();render();toast('Séance ajoutée');return}
+  if(a==='ltopen'){if(!$('env').classList.contains('open')){$('env').classList.add('open');$('lt').classList.add('done');$('ltt').textContent='Ta pensée du jour';S.letter=key(today());save()}return}
+  if(a==='ltclose'){$('lt').hidden=true;document.body.style.overflow='';S.letter=key(today());save();render();return}
+  if(a==='ltshow'){showLetter(true);return}
   if(a==='ob'){obs=+v;render();$('ob').scrollTop=0;return}
   if(a==='oball'){FEATS.forEach(x=>S.on[x[0]]=v==='1');save();render();return}
-  if(a==='obfin'){S.setup=true;save();tab='jour';render();scrollTo(0,0);toast('Bienvenue !');return}
+  if(a==='obfin'){S.setup=true;save();tab='jour';render();scrollTo(0,0);toast('Bienvenue !');setTimeout(maybeLetter,900);return}
   if(a==='obreset'){S.setup=false;obs=0;save();render();return}
   if(a==='theme'){S.theme=v;save();applyTheme();render();return}
   if(a==='mode'){S.mode=v;save();applyTheme();render();return}
@@ -556,7 +604,8 @@ document.addEventListener('input',e=>{
   else if(k==='obj'){const i=+t.dataset.i,old=S.objectifs[i],nw=t.value;S.objectifs[i]=nw;for(const dk in S.days){const o=S.days[dk].obj;if(o[old]){delete o[old];o[nw]=true}}}
   save();
 });
-render();
+render();maybeLetter();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)maybeLetter()});
 }
 </script>
 </body>
