@@ -167,6 +167,12 @@ nav button.on{color:var(--teal)}
 .obt{font:600 30px/1.15 Fraunces,Georgia,serif;margin:22px 0 8px;text-wrap:balance}
 .obs{color:var(--mute);margin:0 0 18px;font-size:16px}
 .hero{width:150px;height:150px;margin:34px auto 6px;display:block}
+.hero.big{width:min(300px,78vw);height:auto;margin:20px auto 0}
+.ht{display:flex;align-items:center;gap:10px}
+.ill{width:46px;height:46px;object-fit:contain;flex:none;margin:-6px 0}
+.ill.w{width:auto;height:26px;margin:0 0 0 auto}
+.remind .ill{width:64px;height:64px;margin:0}
+.emptyimg{width:110px;height:auto;display:block;margin:0 auto;opacity:.9}
 .grp{font-weight:800;font-size:13px;color:var(--teal);margin:4px 0 0}
 .pv{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
 .pvh{background:var(--head);color:#fff;font:600 20px/1.2 Fraunces,Georgia,serif;padding:16px}
@@ -310,9 +316,9 @@ jour(){
   const sr=streak(),C=S.cagnotte,dispo=tot*S.prix-C.base,pc=C.montant>0?dispo/C.montant:0;
   const hum=(f,lab)=>`<div class="hrow"><b>${lab}</b><div class="hum">${HUM.map(([l,c],i)=>`<button class="${d[f]===i?'on':''}" style="${d[f]===i?'background:'+c:''}" data-act="hum" data-f="${f}" data-v="${i}">${l}</button>`).join('')}</div></div>`;
   return `${isT?`<section data-f="phrase" class="card quote"><small>La pensée du jour</small><p>${ph}</p><button class="relire" data-act="ltshow">Relire ma lettre</button></section>`:''}
-  ${late?`<section data-f="rappel" class="card remind"><p>La journée se termine : un petit moment pour ton bilan et tes pensées positives ?</p><button class="ghost" data-act="tab" data-v="carnet">Écrire mes pensées</button></section>`:''}
+  ${late?`<section data-f="rappel" class="card remind"><p class="ht" style="align-items:flex-start"><img class="ill" src="img/soir.webp" alt=""><span>La journée se termine : un petit moment pour ton bilan et tes pensées positives ?</span></p><button class="ghost" data-act="tab" data-v="carnet">Écrire mes pensées</button></section>`:''}
   <section data-f="cig" class="card">
-    <div class="card-h"><h2>Cigarettes non fumées</h2><span class="pill c">+ ${eur(d.cig*S.prix)}</span></div>
+    <div class="card-h"><h2 class="ht"><img class="ill" src="img/cigarette-evitee.webp" alt="">Cigarettes non fumées</h2><span class="pill c">+ ${eur(d.cig*S.prix)}</span></div>
     <div class="counter"><button class="round" data-act="cig" data-v="-1" aria-label="Retirer une cigarette">−</button>
     <div class="big" id="bigcig">${d.cig}</div>
     <button class="round plus" data-act="cig" data-v="1" aria-label="Ajouter une cigarette non fumée">+</button></div>
@@ -320,14 +326,14 @@ jour(){
     <div class="streak"><span class="n">${sr}</span><span>jour${sr>1?'s':''} d'affilée avec au moins une cigarette évitée${sr>=7?' — bravo !':''}</span></div>
   </section>
   <section data-f="cig cagnotte" class="card">
-    ${C.montant>0?`<div class="card-h"><h2>Ma cagnotte</h2><span class="pill c">${Math.min(100,Math.round(pc*100))} %</span></div>
+    ${C.montant>0?`<div class="card-h"><h2 class="ht"><img class="ill" src="img/cagnotte.webp" alt="">Ma cagnotte</h2><span class="pill c">${Math.min(100,Math.round(pc*100))} %</span></div>
     <p style="margin:0;font-weight:700">${esc(C.nom||'Mon cadeau')} : ${eur(Math.max(0,dispo))} sur ${eur(C.montant)}</p>${gauge(pc)}
     ${pc>=1?`<p class="sub" style="color:var(--coraltx);font-weight:800">Objectif atteint ! Tu peux te faire plaisir.</p><button class="primary" data-act="offert">Je me le suis offert</button>`:`<p class="sub">Encore ${eur(C.montant-dispo)}, soit ${Math.ceil((C.montant-dispo)/S.prix)} cigarettes évitées.</p>`}`
-    :`<h2>Ma cagnotte</h2><p class="sub" style="margin-top:0">Choisis ce que tu veux t'offrir avec l'argent économisé : un resto, un week-end, un bijou…</p><button class="ghost" data-act="tab" data-v="reglages" style="margin-top:10px">Choisir mon cadeau</button>`}
+    :`<h2 class="ht"><img class="ill" src="img/cagnotte.webp" alt="">Ma cagnotte</h2><p class="sub" style="margin-top:0">Choisis ce que tu veux t'offrir avec l'argent économisé : un resto, un week-end, un bijou…</p><button class="ghost" data-act="tab" data-v="reglages" style="margin-top:10px">Choisir mon cadeau</button>`}
   </section>
-  <section data-f="humeur" class="card"><h2>Mon humeur</h2>${hum('hm','Ce matin')}${hum('hs','Ce soir')}</section>
+  <section data-f="humeur" class="card"><h2 class="ht">Mon humeur<img class="ill w" src="img/humeur.webp" alt=""></h2>${hum('hm','Ce matin')}${hum('hs','Ce soir')}</section>
   <section data-f="sourire" class="card">
-    <div class="card-h"><h2>Objectif sourire</h2><span class="pill">${d.sour} aujourd'hui</span></div>
+    <div class="card-h"><h2 class="ht"><img class="ill" src="img/sourire.webp" alt="">Objectif sourire</h2><span class="pill">${d.sour} aujourd'hui</span></div>
     <div class="counter"><button class="round" data-act="sour" data-v="-1" aria-label="Retirer un sourire">−</button>
     <div class="big" id="bigsour">${d.sour}</div>
     <button class="round plus" data-act="sour" data-v="1" aria-label="Ajouter un sourire">+</button></div>
@@ -337,7 +343,7 @@ jour(){
     ${S.objectifs.map((o,i)=>`<button class="check ${d.obj[o]?'on':''}" data-act="obj" data-v="${i}"><span class="box">${d.obj[o]?tick:''}</span><span>${esc(o)}</span></button>`).join('')}
   </section>
   <section data-f="moi" class="card">
-    <h2>Du temps pour moi</h2>
+    <h2 class="ht"><img class="ill" src="img/temps-pour-moi.webp" alt="">Du temps pour moi</h2>
     <div class="chips">${MOI.map(m=>`<button class="chip ${d.moi.includes(m)?'on':''}" data-act="moi" data-v="${esc(m)}">${m}</button>`).join('')}</div>
   </section>
   <section data-f="bilan" class="card">
@@ -348,11 +354,11 @@ jour(){
 carnet(){
   const d=day();const n=d.pens.filter(p=>p.trim()).length;
   return `<section data-f="pensees" class="card">
-    <div class="card-h"><h2>Mes 5 pensées positives</h2><span class="pill" id="pcount">${n}/5</span></div>
+    <div class="card-h"><h2 class="ht"><img class="ill" src="img/pensees.webp" alt="">Mes 5 pensées positives</h2><span class="pill" id="pcount">${n}/5</span></div>
     ${d.pens.map((p,i)=>`<label class="pens"><span class="num ${p.trim()?'ok':''}" id="pn${i}">${i+1}</span><input type="text" data-in="pens" data-i="${i}" value="${esc(p)}" placeholder="Une belle chose de ma journée…" aria-label="Pensée positive ${i+1}"></label>`).join('')}
   </section>
   <section data-f="libre" class="card">
-    <h2>Écriture libre</h2>
+    <h2 class="ht"><img class="ill" src="img/ecriture.webp" alt="">Écriture libre</h2>
     <textarea data-in="libre" placeholder="Ce que j'ai envie de noter aujourd'hui…" aria-label="Écriture libre">${esc(d.libre)}</textarea>
     <p class="sub">Tout est enregistré automatiquement.</p>
   </section>
@@ -367,7 +373,7 @@ sport(){
   const d=day();const tot=d.sport.reduce((a,s)=>a+s.min,0);
   const wm=weekMin();
   return `<section class="card">
-    <div class="card-h"><h2>Mon objectif de la semaine</h2><span class="pill">${dur(wm)} / ${dur(S.sportObj)}</span></div>
+    <div class="card-h"><h2 class="ht"><img class="ill" src="img/sport.webp" alt="">Mon objectif de la semaine</h2><span class="pill">${dur(wm)} / ${dur(S.sportObj)}</span></div>
     ${gauge(wm/S.sportObj,'t')}
     <p class="sub" style="margin-top:4px">${wm>=S.sportObj?'Objectif atteint cette semaine, bravo !':'Encore '+dur(S.sportObj-wm)+' pour atteindre ton objectif.'}</p>
   </section>
@@ -384,7 +390,7 @@ sport(){
   </section>
   <section class="card">
     <div class="card-h"><h2>Séances du jour</h2><span class="pill">${dur(tot)}</span></div>
-    ${d.sport.length?d.sport.map((s,i)=>`<div class="ses"><div class="t"><b>${esc(s.t)}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div><span class="m">${dur(s.min)}</span><button class="del" data-act="sdel" data-v="${i}" aria-label="Supprimer la séance">✕</button></div>`).join(''):'<p class="empty">Pas encore de séance ce jour-là.</p>'}
+    ${d.sport.length?d.sport.map((s,i)=>`<div class="ses"><div class="t"><b>${esc(s.t)}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div><span class="m">${dur(s.min)}</span><button class="del" data-act="sdel" data-v="${i}" aria-label="Supprimer la séance">✕</button></div>`).join(''):'<div class="empty"><img class="emptyimg" src="img/sport.webp" alt=""><p style="margin:6px 0 0">Pas encore de séance ce jour-là.</p></div>'}
   </section>`;
 },
 semaine(){
@@ -418,7 +424,7 @@ mois(){
 },
 badges(){
   const st=stats(),BB=vb();const n=BB.filter(b=>st[b[3]]>=b[4]).length;
-  return `<section class="card"><div class="card-h"><h2>Mes badges</h2><span class="pill">${n}/${BB.length}</span></div>${gauge(n/Math.max(1,BB.length))}</section>
+  return `<section class="card"><div class="card-h"><h2 class="ht"><img class="ill" src="img/badges.webp" alt="">Mes badges</h2><span class="pill">${n}/${BB.length}</span></div>${gauge(n/Math.max(1,BB.length))}</section>
   <div class="badges">${BB.map(([id,t,desc,k,g])=>{const ok=st[k]>=g,v=k==='eur'?eur(Math.min(st[k],g)):k==='sp'?dur(Math.min(st[k],g)):Math.min(st[k],g);
     return `<div class="bdg ${ok?'':'lock'}">${medal(ok?(k==='eur'?'#e8603f':k==='sp'?'#2a86b5':'#0f8a7a'):'#9aa')}<b>${t}</b><small>${ok?'Obtenu':`${v} / ${k==='eur'?eur(g):k==='sp'?dur(g):g}`}</small></div>`}).join('')}</div>`;
 },
@@ -443,7 +449,7 @@ semWeek(){
     <div data-f="sourire" class="kpi"><div class="v">${sour}</div><div class="l">sourires</div><div class="s">${(sour/7).toLocaleString('fr-FR',{maximumFractionDigits:1})} par jour en moyenne</div></div>
     <div data-f="pensees" class="kpi"><div class="v">${pens}/35</div><div class="l">pensées positives</div><div class="s">${libre} jour(s) d'écriture libre</div></div>
   </div>
-  <section data-f="bilan" class="card"><h2>Mes journées</h2>
+  <section data-f="bilan" class="card"><h2 class="ht"><img class="ill" src="img/bilan-semaine.webp" alt="">Mes journées</h2>
     ${ds.map((d,i)=>`<div class="bil"><b style="font-size:15px">${lab(addD(st,i))}</b>${d.bilan!=null?`<span class="tag" style="background:${BILAN[d.bilan][1]};width:${34+d.bilan*13}%">${BILAN[d.bilan][0]}</span>`:'<span class="none">Pas de bilan</span>'}</div>`).join('')}
   </section>
   <section data-f="humeur" class="card"><h2>Mon humeur, du matin au soir</h2>
@@ -455,12 +461,12 @@ semWeek(){
     <div class="cols">${perDay.map((m,i)=>`<div class="col"><b>${m?dur(m).replace(' min','′'):''}</b><i style="height:${m/maxD*100}%"></i><small>${JOURS[addD(st,i).getDay()]}</small></div>`).join('')}</div>
   </section>
   <section data-f="sport" class="card"><h2>Sport par activité</h2>
-    ${Object.keys(bySp).length?Object.entries(bySp).sort((a,b)=>b[1]-a[1]).map(([t,m])=>`<div class="bar"><span>${esc(t)}</span><span class="tr"><i style="width:${m/maxSp*100}%"></i></span><span class="n">${dur(m)}</span></div>`).join(''):'<p class="empty">Aucune séance cette semaine.</p>'}
+    ${Object.keys(bySp).length?Object.entries(bySp).sort((a,b)=>b[1]-a[1]).map(([t,m])=>`<div class="bar"><span>${esc(t)}</span><span class="tr"><i style="width:${m/maxSp*100}%"></i></span><span class="n">${dur(m)}</span></div>`).join(''):'<div class="empty"><img class="emptyimg" src="img/sport.webp" alt=""><p style="margin:6px 0 0">Aucune séance cette semaine.</p></div>'}
   </section>
   <section data-f="objectifs" class="card"><h2>Mes objectifs</h2>
     ${S.objectifs.map(o=>{const n=ds.filter(d=>d.obj[o]).length;return `<div class="bar"><span>${esc(o)}</span><span class="tr"><i style="width:${n/7*100}%"></i></span><span class="n">${n}/7</span></div>`}).join('')}
   </section>
-  <section data-f="moi" class="card"><h2>Du temps pour moi</h2>
+  <section data-f="moi" class="card"><h2 class="ht"><img class="ill" src="img/temps-pour-moi.webp" alt="">Du temps pour moi</h2>
     ${Object.keys(moiC).length?`<div class="chips">${MOI.filter(m=>moiC[m]).map(m=>`<span class="chip">${m} × ${moiC[m]}</span>`).join('')}</div>`:'<p class="empty">Rien de noté cette semaine.</p>'}
   </section>`;
 },
@@ -478,7 +484,7 @@ reglages(){
   <section data-f="cig" class="card"><h2>Prix d'une cigarette</h2>
     <input type="number" step="0.01" min="0" inputmode="decimal" data-in="prix" value="${S.prix}" aria-label="Prix d'une cigarette en euros">
     <p class="sub">Sert à calculer l'argent économisé.</p></section>
-  <section data-f="cig cagnotte" class="card"><h2>Ma cagnotte</h2>
+  <section data-f="cig cagnotte" class="card"><h2 class="ht"><img class="ill" src="img/cagnotte.webp" alt="">Ma cagnotte</h2>
     <label class="f" for="cn">Ce que je veux m'offrir</label>
     <input type="text" id="cn" data-in="cnom" value="${esc(S.cagnotte.nom)}" placeholder="Ex. : un week-end au spa">
     <label class="f" for="cm">Montant à atteindre (€)</label>
@@ -531,7 +537,7 @@ function renderOb(){
   const dots=`<div class="dotsp">${[0,1,2,3].map(i=>`<i class="${i<=obs?'on':''}"></i>`).join('')}</div>`;
   const back=`<button class="ghost" data-act="ob" data-v="${obs-1}">Retour</button>`;
   let c='',f='';
-  if(obs===0){c=`<svg class="hero" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="var(--tealbg)"/><rect x="32" y="24" width="56" height="72" rx="8" fill="var(--card)" stroke="var(--teal)" stroke-width="3"/><path d="M43 42h34M43 52h34M43 62h22" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><path d="M60 86s-12-7-12-15a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 72 71c0 8-12 15-12 15z" fill="var(--coral)"/></svg>
+  if(obs===0){c=`<img class="hero big" src="img/accueil.webp" alt="">
     <h1 class="obt" style="text-align:center">Bienvenue dans ton carnet de bord</h1>
     <p class="obs" style="text-align:center">On va le préparer ensemble en deux petites étapes : ce que tu veux suivre, puis tes couleurs. Tu pourras tout changer plus tard dans les réglages.</p>`;
     f=`<button class="primary" data-act="ob" data-v="1">C'est parti</button>`}
@@ -545,7 +551,7 @@ function renderOb(){
     <label class="f">Affichage</label><div class="seg" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>
     <p class="sub">Automatique suit le réglage clair ou sombre du téléphone.</p></section>`;
     f=back+`<button class="primary" data-act="ob" data-v="3">Suivant</button>`}
-  else{c=`<svg class="hero" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="var(--teal)"/><path d="M38 62l15 15 30-33" fill="none" stroke="var(--on)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  else{c=`<img class="hero big" src="img/pret.webp" alt="">
     <h1 class="obt" style="text-align:center">Ton carnet est prêt !</h1>
     <p class="obs" style="text-align:center">Tu pourras tout changer à tout moment avec la roue des réglages, en haut à droite.</p>
     <section class="card"><h2>Ce que tu vas suivre</h2><div class="chosen">${FEATS.filter(x=>act(x[0])).map(x=>`<span>${x[1]}</span>`).join('')}</div></section>`;
@@ -604,6 +610,7 @@ document.addEventListener('input',e=>{
   else if(k==='obj'){const i=+t.dataset.i,old=S.objectifs[i],nw=t.value;S.objectifs[i]=nw;for(const dk in S.days){const o=S.days[dk].obj;if(o[old]){delete o[old];o[nw]=true}}}
   save();
 });
+window._imgs=["cigarette-evitee","cagnotte","humeur","sourire","temps-pour-moi","pensees","ecriture","sport","badges","bilan-semaine","soir"].map(n=>{const i=new Image();i.src="img/"+n+".webp";return i});
 render();maybeLetter();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)maybeLetter()});
 }
