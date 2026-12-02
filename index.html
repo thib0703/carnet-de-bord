@@ -29,7 +29,7 @@
 --coral:light-dark(var(--a),color-mix(in srgb,var(--a) 75%,#fff));
 --coralbg:light-dark(color-mix(in srgb,var(--a) 13%,#fff),color-mix(in srgb,var(--a) 28%,#121010));
 --line:light-dark(color-mix(in srgb,var(--p) 14%,#e6e6e6),color-mix(in srgb,var(--p) 30%,#2a2e2e));--head:var(--p)}
-:root{--on:light-dark(#fff,#101414);--on2:light-dark(#fff,#1a1010)}
+:root{--on:light-dark(#fff,#101414);--on2:light-dark(#fff,#1a1010);--coraltx:light-dark(color-mix(in srgb,var(--a) 72%,#000),var(--coral))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@ main{max-width:640px;margin:0 auto;padding:16px 14px calc(100px + env(safe-area-
 h2{font:600 19px/1.2 Fraunces,Georgia,serif;margin:0}
 .card>h2{margin-bottom:12px}
 .pill{background:var(--tealbg);color:var(--teal);font-weight:800;font-size:14px;padding:4px 12px;border-radius:99px;white-space:nowrap}
-.pill.c{background:var(--coralbg);color:var(--coral)}
+.pill.c{background:var(--coralbg);color:var(--coraltx)}
 .sub{color:var(--mute);font-size:14px;margin:12px 0 0}
 .counter{display:flex;align-items:center;justify-content:center;gap:22px}
 .big{font:600 clamp(52px,14vw,68px)/1 Fraunces,Georgia,serif;min-width:90px;text-align:center;color:var(--teal)}
@@ -78,9 +78,9 @@ input[type=text],input[type=number],textarea{width:100%;border:2px solid var(--l
 textarea{resize:vertical;line-height:1.55;min-height:220px}
 input:focus,textarea:focus{border-color:var(--teal);outline:none}
 label.f{display:block;font-weight:700;font-size:14px;color:var(--mute);margin:14px 0 6px}
-.primary{width:100%;background:var(--coral);color:var(--on2);border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:17px;margin-top:14px}
+.primary{width:100%;background:var(--teal);color:var(--on);border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:17px;margin-top:14px}
 .ghost{background:var(--tealbg);color:var(--teal);border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:800}
-.err{color:var(--coral);font-weight:700;font-size:14px;margin:8px 0 0;min-height:1em}
+.err{color:var(--coraltx);font-weight:700;font-size:14px;margin:8px 0 0;min-height:1em}
 .ses{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ses:last-child{border-bottom:0}
 .ses .t{flex:1}.ses b{display:block}.ses small{color:var(--mute)}
@@ -92,7 +92,7 @@ label.f{display:block;font-weight:700;font-size:14px;color:var(--mute);margin:14
 .kpi .v{font:600 30px/1.1 Fraunces,Georgia,serif;color:var(--teal);white-space:nowrap}
 .kpi .l{font-weight:700;font-size:14px}
 .kpi .s{color:var(--mute);font-size:13px}
-.kpi.c .v{color:var(--coral)}
+.kpi.c .v{color:var(--coraltx)}
 .bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;font-size:15px}
 .bar .tr{height:12px;background:var(--tealbg);border-radius:99px;overflow:hidden}
 .bar .tr i{display:block;height:100%;background:var(--teal);border-radius:99px}
@@ -126,7 +126,7 @@ nav button.on{color:var(--teal)}
 .gauge i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .4s}
 .gauge.t i{background:var(--teal)}
 .streak{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
-.streak .n{font:600 26px/1 Fraunces,Georgia,serif;color:var(--coral)}
+.streak .n{font:600 26px/1 Fraunces,Georgia,serif;color:var(--coraltx)}
 .hrow{margin-bottom:12px}.hrow b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .hum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .hum button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;font-size:13px;font-weight:700;padding:4px 2px;line-height:1.15}
@@ -149,7 +149,7 @@ nav button.on{color:var(--teal)}
 .souv{background:var(--tealbg);border-radius:14px;padding:14px;margin-top:12px}
 .souv small{color:var(--mute);font-weight:700}.souv p{margin:4px 0 0;font:600 18px/1.35 Fraunces,Georgia,serif}
 .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.swb{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.swb{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700}
 .swb.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .dots{display:flex}.dots i{width:24px;height:24px;border-radius:50%;border:2px solid var(--card)}.dots i+i{margin-left:-7px}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:56px;text-align:left}
@@ -158,6 +158,21 @@ nav button.on{color:var(--teal)}
 .sw2{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .sw2::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 .tg.on .sw2{background:var(--teal)}.tg.on .sw2::after{transform:translateX(20px)}
+#ob{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
+#ob .in{max-width:560px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 16px 130px}
+.obf{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.obf>*{max-width:270px;flex:1;margin:0!important}
+.obf .ghost{min-height:52px}
+.dotsp{display:flex;gap:6px}.dotsp i{height:6px;flex:1;border-radius:9px;background:var(--line)}.dotsp i.on{background:var(--teal)}
+.obt{font:600 30px/1.15 Fraunces,Georgia,serif;margin:22px 0 8px;text-wrap:balance}
+.obs{color:var(--mute);margin:0 0 18px;font-size:16px}
+.hero{width:150px;height:150px;margin:34px auto 6px;display:block}
+.grp{font-weight:800;font-size:13px;color:var(--teal);margin:4px 0 0}
+.pv{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.pvh{background:var(--head);color:#fff;font:600 20px/1.2 Fraunces,Georgia,serif;padding:16px}
+.pvb{padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg)}
+.pvb .round{width:46px;height:46px;font-size:22px}
+.chosen{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chosen span{background:var(--tealbg);color:var(--teal);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
 @media(prefers-reduced-motion:reduce){.big.pop{animation:none}.gauge i{transition:none}.sw2,.sw2::after{transition:none}}
 </style>
 </head>
@@ -180,6 +195,7 @@ nav button.on{color:var(--teal)}
   <button data-act="tab" data-v="semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mes bilans</button>
 </div></nav>
 <div class="toast" id="toast"></div>
+<div id="ob" hidden><div class="in" id="obc"></div><div class="obf" id="obf"></div></div>
 <script>
 {
 const LS='carnet-de-bord-v1';
@@ -201,12 +217,17 @@ try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
 if(!S||!S.days)S={prix:0.6,objectifs:DEF_OBJ.slice(),days:{}};
 S.cagnotte=S.cagnotte||{nom:'',montant:0,base:0};if(!S.sportObj)S.sportObj=180;S.badges=S.badges||[];
 const THEMES={sarcelle:['Sarcelle','#0f5257','#e8603f'],ocean:['Océan','#1f5d96','#f0904a'],foret:['Forêt','#2e6a40','#d9733f'],lavande:['Lavande','#5c4d8e','#e0728f'],
-  rose:['Rose','#a3446a','#e3a23a'],corail:['Corail','#b4472f','#2a86b5'],nuit:['Nuit','#2b3a58','#f0b545'],chocolat:['Chocolat','#6b4330','#d99a3f']};
+  rose:['Rose','#a3446a','#e3a23a'],corail:['Corail','#b4472f','#2a86b5'],nuit:['Nuit','#2b3a58','#f0b545'],chocolat:['Chocolat','#6b4330','#d99a3f'],
+  framboise:['Framboise','#b3264f','#f2a03d'],prune:['Prune','#6b2f5c','#e8a33f'],indigo:['Indigo','#34408f','#f27c5a'],turquoise:['Turquoise','#13797e','#f2b33d'],
+  bordeaux:['Bordeaux','#7a2335','#d9a441'],ardoise:['Ardoise','#46566c','#e8603f'],olive:['Olive','#5b6a2c','#d98a3f'],peche:['Pêche','#b8572f','#3f8a86']};
 const FEATS=[['phrase','Pensée du jour','La phrase positive en haut de la journée'],['rappel','Rappel du soir',"Le message après 20 h si le carnet n'est pas rempli"],
   ['cig','Cigarettes non fumées','Compteur, argent économisé et série'],['cagnotte','Cagnotte',"Le cadeau à s'offrir avec les économies"],
-  ['humeur','Humeur matin et soir',''],['sourire','Objectif sourire',''],['objectifs','Objectifs du jour',''],['moi','Temps pour moi',''],
-  ['bilan','Bilan de la journée','Et le calendrier du mois en couleurs'],['pensees','5 pensées positives',''],['libre','Écriture libre',''],
-  ['souvenir','Souvenir','Relire une ancienne pensée'],['sport','Sport','Séances et objectif de la semaine'],['badges','Badges','']];
+  ['humeur','Humeur matin et soir',"Comment je me sens le matin et le soir"],['sourire','Objectif sourire',"Compter mes sourires de la journée"],['objectifs','Objectifs du jour',"Être positive, à l'écoute, ne pas juger…"],['moi','Temps pour moi',"Balade, lecture, respiration, sortie…"],
+  ['bilan','Bilan de la journée','Et le calendrier du mois en couleurs'],['pensees','5 pensées positives',"Écrire 5 belles choses chaque jour"],['libre','Écriture libre',"Un espace pour écrire ce que je veux"],
+  ['souvenir','Souvenir','Relire une ancienne pensée'],['sport','Sport','Séances et objectif de la semaine'],['badges','Badges',"Des récompenses à débloquer"]];
+const GROUPS=[['Ma journée',['phrase','rappel','humeur','sourire','objectifs','moi','bilan']],['Arrêter de fumer',['cig','cagnotte']],['Mon carnet',['pensees','libre','souvenir']],['Sport et motivation',['sport','badges']]];
+const FL=Object.fromEntries(FEATS.map(f=>[f[0],f]));
+let obs=0;
 const fixS=()=>{S.on=S.on||{};if(!THEMES[S.theme])S.theme='sarcelle';S.mode=S.mode||'auto'};fixS();
 const on=k=>S.on[k]!==false;
 function applyTheme(){const t=THEMES[S.theme],r=document.documentElement;r.style.setProperty('--p',t[1]);r.style.setProperty('--a',t[2]);
@@ -264,7 +285,7 @@ jour(){
   <section data-f="cig cagnotte" class="card">
     ${C.montant>0?`<div class="card-h"><h2>Ma cagnotte</h2><span class="pill c">${Math.min(100,Math.round(pc*100))} %</span></div>
     <p style="margin:0;font-weight:700">${esc(C.nom||'Mon cadeau')} : ${eur(Math.max(0,dispo))} sur ${eur(C.montant)}</p>${gauge(pc)}
-    ${pc>=1?`<p class="sub" style="color:var(--coral);font-weight:800">Objectif atteint ! Tu peux te faire plaisir.</p><button class="primary" data-act="offert">Je me le suis offert</button>`:`<p class="sub">Encore ${eur(C.montant-dispo)}, soit ${Math.ceil((C.montant-dispo)/S.prix)} cigarettes évitées.</p>`}`
+    ${pc>=1?`<p class="sub" style="color:var(--coraltx);font-weight:800">Objectif atteint ! Tu peux te faire plaisir.</p><button class="primary" data-act="offert">Je me le suis offert</button>`:`<p class="sub">Encore ${eur(C.montant-dispo)}, soit ${Math.ceil((C.montant-dispo)/S.prix)} cigarettes évitées.</p>`}`
     :`<h2>Ma cagnotte</h2><p class="sub" style="margin-top:0">Choisis ce que tu veux t'offrir avec l'argent économisé : un resto, un week-end, un bijou…</p><button class="ghost" data-act="tab" data-v="reglages" style="margin-top:10px">Choisir mon cadeau</button>`}
   </section>
   <section data-f="humeur" class="card"><h2>Mon humeur</h2>${hum('hm','Ce matin')}${hum('hs','Ce soir')}</section>
@@ -407,7 +428,8 @@ semWeek(){
   </section>`;
 },
 reglages(){
-  return `<section class="card"><h2>Mon thème</h2>
+  return `<section class="card"><h2>Configuration</h2><p class="sub" style="margin:0 0 10px">Revoir l'écran d'accueil pour choisir à nouveau fonctionnalités et couleurs.</p><button class="ghost" data-act="obreset">Refaire la configuration</button></section>
+  <section class="card"><h2>Mon thème</h2>
     <div class="sw">${Object.entries(THEMES).map(([k,[l,p,a]])=>`<button class="swb ${S.theme===k?'on':''}" data-act="theme" data-v="${k}" aria-label="Thème ${l}"><span class="dots"><i style="background:${p}"></i><i style="background:${a}"></i></span>${l}</button>`).join('')}</div>
     <label class="f">Affichage</label>
     <div class="seg" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>
@@ -455,6 +477,35 @@ function render(){
   nb.forEach(b=>{const s=!!vis[b.dataset.v];b.style.display=s?'':'none';if(s)c++;b.classList.toggle('on',b.dataset.v===tab)});
   document.querySelector('nav div').style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;
   checkBadges();
+  renderOb();
+}
+function renderOb(){
+  const ob=$('ob');if(S.setup){if(!ob.hidden){ob.hidden=true;document.body.style.overflow=''}return}
+  ob.hidden=false;document.body.style.overflow='hidden';
+  const act=k=>on(k)&&!(k==='cagnotte'&&!on('cig'));const nOn=FEATS.filter(f=>act(f[0])).length;
+  const dots=`<div class="dotsp">${[0,1,2,3].map(i=>`<i class="${i<=obs?'on':''}"></i>`).join('')}</div>`;
+  const back=`<button class="ghost" data-act="ob" data-v="${obs-1}">Retour</button>`;
+  let c='',f='';
+  if(obs===0){c=`<svg class="hero" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="var(--tealbg)"/><rect x="32" y="24" width="56" height="72" rx="8" fill="var(--card)" stroke="var(--teal)" stroke-width="3"/><path d="M43 42h34M43 52h34M43 62h22" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><path d="M60 86s-12-7-12-15a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 72 71c0 8-12 15-12 15z" fill="var(--coral)"/></svg>
+    <h1 class="obt" style="text-align:center">Bienvenue dans ton carnet de bord</h1>
+    <p class="obs" style="text-align:center">On va le préparer ensemble en deux petites étapes : ce que tu veux suivre, puis tes couleurs. Tu pourras tout changer plus tard dans les réglages.</p>`;
+    f=`<button class="primary" data-act="ob" data-v="1">C'est parti</button>`}
+  else if(obs===1){c=`<h1 class="obt">Qu'est-ce que tu veux suivre ?</h1><p class="obs">Garde seulement ce qui te fait envie.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px"><button class="ghost" data-act="oball" data-v="1">Tout cocher</button><button class="ghost" data-act="oball" data-v="0">Tout décocher</button></div>
+    ${GROUPS.map(([g,ks])=>`<section class="card"><p class="grp">${g}</p>${ks.map(k=>{const [,l,s]=FL[k],dep=k==='cagnotte'&&!on('cig');return `<button class="tg ${on(k)&&!dep?'on':''}" data-act="feat" data-v="${k}" role="switch" aria-checked="${on(k)&&!dep}" ${dep?'disabled style="opacity:.45"':''}><span><b>${l}</b>${dep?'<small>Nécessite le compteur de cigarettes</small>':s?`<small>${s}</small>`:''}</span><span class="sw2"></span></button>`}).join('')}</section>`).join('')}`;
+    f=back+(nOn?`<button class="primary" data-act="ob" data-v="2">Suivant (${nOn})</button>`:`<button class="primary" disabled style="opacity:.5">Choisis au moins une chose</button>`)}
+  else if(obs===2){const tn=THEMES[S.theme][0];c=`<h1 class="obt">Choisis tes couleurs</h1><p class="obs">Touche une palette pour voir le résultat tout de suite.</p>
+    <div class="pv"><div class="pvh">Mon carnet de bord</div><div class="pvb"><span class="pill c">+ 1,80 €</span><span class="chip on">Lecture</span><span class="pill">${tn}</span><span class="round plus" style="margin-left:auto">+</span></div></div>
+    <section class="card"><div class="sw">${Object.entries(THEMES).map(([k,[l,p,a]])=>`<button class="swb ${S.theme===k?'on':''}" data-act="theme" data-v="${k}" aria-label="Thème ${l}"><span class="dots"><i style="background:${p}"></i><i style="background:${a}"></i></span>${l}</button>`).join('')}</div>
+    <label class="f">Affichage</label><div class="seg" style="margin:0">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="sub">Automatique suit le réglage clair ou sombre du téléphone.</p></section>`;
+    f=back+`<button class="primary" data-act="ob" data-v="3">Suivant</button>`}
+  else{c=`<svg class="hero" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="var(--teal)"/><path d="M38 62l15 15 30-33" fill="none" stroke="var(--on)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 class="obt" style="text-align:center">Ton carnet est prêt !</h1>
+    <p class="obs" style="text-align:center">Tu pourras tout changer à tout moment avec la roue des réglages, en haut à droite.</p>
+    <section class="card"><h2>Ce que tu vas suivre</h2><div class="chosen">${FEATS.filter(x=>act(x[0])).map(x=>`<span>${x[1]}</span>`).join('')}</div></section>`;
+    f=back+`<button class="primary" data-act="obfin">Commencer</button>`}
+  $('obc').innerHTML=dots+c;$('obf').innerHTML=f;
 }
 function pop(id){const e=$(id);if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 
@@ -472,6 +523,10 @@ document.addEventListener('click',e=>{
   if(a==='squick'){$('smin').value=v;return}
   if(a==='sadd'){const m=parseInt($('smin').value,10);if(!m||m<1){$('serr').textContent='Indique une durée en minutes.';return}
     d().sport.push({t:sel,min:m,note:$('snote').value.trim()});save();render();toast('Séance ajoutée');return}
+  if(a==='ob'){obs=+v;render();$('ob').scrollTop=0;return}
+  if(a==='oball'){FEATS.forEach(x=>S.on[x[0]]=v==='1');save();render();return}
+  if(a==='obfin'){S.setup=true;save();tab='jour';render();scrollTo(0,0);toast('Bienvenue !');return}
+  if(a==='obreset'){S.setup=false;obs=0;save();render();return}
   if(a==='theme'){S.theme=v;save();applyTheme();render();return}
   if(a==='mode'){S.mode=v;save();applyTheme();render();return}
   if(a==='feat'){S.on[v]=!on(v);save();render();return}
