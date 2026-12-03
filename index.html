@@ -649,7 +649,7 @@ document.addEventListener('input',e=>{
   else if(k==='obj'){const i=+t.dataset.i,old=S.objectifs[i],nw=t.value;S.objectifs[i]=nw;for(const dk in S.days){const o=S.days[dk].obj;if(o[old]){delete o[old];o[nw]=true}}}
   save();
 });
-window._imgs=["cigarette-evitee","cagnotte","humeur","sourire","temps-pour-moi","pensees","ecriture","sport","badges","bilan-semaine","soir"].map(n=>{const i=new Image();i.src="img/"+n+".webp";return i});
+window._imgs=["cigarette-evitee","cagnotte","humeur","sourire","temps-pour-moi","pensees","ecriture","sport","badges","bilan-semaine","soir","souvenirs"].map(n=>{const i=new Image();i.src="img/"+n+".webp";return i});
 render();maybeLetter();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)maybeLetter()});
 }
