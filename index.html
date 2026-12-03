@@ -204,6 +204,15 @@ nav button.on{color:var(--teal)}
 #lt.done .lt-h{opacity:0}
 .relire{background:rgba(255,255,255,.16);color:inherit;border:0;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;margin-top:12px}
 @media(prefers-reduced-motion:reduce){.env{animation:none}.flap,.paper,.seal,#ltok{transition:none}}
+@media(prefers-reduced-motion:reduce){.big.pop{animation:none}}
+.sv{border-bottom:1px solid var(--line)}.sv:last-child{border-bottom:0}
+.svh{width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:56px;display:block}
+.svh b{display:block;font-size:16px}.svh small{color:var(--mute);font-size:13px;display:block}
+.svp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:14px;margin-top:4px}
+.svt{white-space:pre-wrap;margin:0 0 12px;line-height:1.6;font-size:16px}
+.svb{display:flex;gap:8px;padding-bottom:12px;flex-wrap:wrap}
+.ghost.dl{color:var(--coraltx);background:var(--coralbg)}
+.svf textarea{min-height:180px}
 @media(prefers-reduced-motion:reduce){.big.pop{animation:none}.gauge i{transition:none}.sw2,.sw2::after{transition:none}}
 </style>
 </head>
@@ -253,7 +262,7 @@ const BADGES=[['first','Premier pas','Premier bilan rempli','bil',1],['bil7','Un
 ['ser7','Une semaine de suite','7 jours d\'affilée sans flancher','ser',7],['ser30','Un mois de suite','30 jours d\'affilée','ser',30],
 ['sour50','50 sourires','50 sourires comptés','sour',50],['sour100','100 sourires','100 sourires comptés','sour',100],['sour500','500 sourires','500 sourires comptés','sour',500],
 ['sp10','10 h de sport','10 heures cumulées','sp',600],['sp50','50 h de sport','50 heures cumulées','sp',3000],
-['pen100','100 pensées positives','100 pensées écrites','pen',100],['moi20','20 moments pour moi','20 moments notés','moi',20]];
+['pen100','100 pensées positives','100 pensées écrites','pen',100],['moi20','20 moments pour moi','20 moments notés','moi',20],['sv1','Premier souvenir','Un souvenir raconté','svs',1],['sv10','10 souvenirs','10 souvenirs racontés','svs',10]];
 let S=null;
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
 if(!S||!S.days)S={prix:0.6,objectifs:DEF_OBJ.slice(),days:{}};
@@ -266,12 +275,12 @@ const FEATS=[['phrase','Pensée du jour','La phrase positive en haut de la journ
   ['cig','Cigarettes non fumées','Compteur, argent économisé et série'],['cagnotte','Cagnotte',"Le cadeau à s'offrir avec les économies"],
   ['humeur','Humeur matin et soir',"Comment je me sens le matin et le soir"],['sourire','Objectif sourire',"Compter mes sourires de la journée"],['objectifs','Objectifs du jour',"Être positive, à l'écoute, ne pas juger…"],['moi','Temps pour moi',"Balade, lecture, respiration, sortie…"],
   ['bilan','Bilan de la journée','Et le calendrier du mois en couleurs'],['pensees','5 pensées positives',"Écrire 5 belles choses chaque jour"],['libre','Écriture libre',"Un espace pour écrire ce que je veux"],
-  ['souvenir','Souvenir','Relire une ancienne pensée'],['sport','Sport','Séances et objectif de la semaine'],['badges','Badges',"Des récompenses à débloquer"]];
-const GROUPS=[['Ma journée',['phrase','rappel','humeur','sourire','objectifs','moi','bilan']],['Arrêter de fumer',['cig','cagnotte']],['Mon carnet',['pensees','libre','souvenir']],['Sport et motivation',['sport','badges']]];
+  ['souvenir','Relire une pensée','Une ancienne pensée positive tirée au hasard'],['souvenirs','Raconte un souvenir','Écrire et garder ses souvenirs'],['sport','Sport','Séances et objectif de la semaine'],['badges','Badges',"Des récompenses à débloquer"]];
+const GROUPS=[['Ma journée',['phrase','rappel','humeur','sourire','objectifs','moi','bilan']],['Arrêter de fumer',['cig','cagnotte']],['Mon carnet',['pensees','libre','souvenir','souvenirs']],['Sport et motivation',['sport','badges']]];
 const FL=Object.fromEntries(FEATS.map(f=>[f[0],f]));
 let obs=0;
 const phrase=()=>PHRASES[Math.floor(today().getTime()/864e5)%PHRASES.length];
-const fixS=()=>{S.on=S.on||{};if(!THEMES[S.theme])S.theme='sarcelle';S.mode=S.mode||'auto'};fixS();
+const fixS=()=>{S.on=S.on||{};S.souvenirs=S.souvenirs||[];if(!THEMES[S.theme])S.theme='sarcelle';S.mode=S.mode||'auto'};fixS();
 const on=k=>S.on[k]!==false;
 function applyTheme(){const t=THEMES[S.theme],r=document.documentElement;r.style.setProperty('--p',t[1]);r.style.setProperty('--a',t[2]);
   if(S.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.mode);
@@ -297,9 +306,9 @@ const totCig=()=>{let t=0;for(const k in S.days)t+=S.days[k].cig||0;return t};
 const streak=()=>{let d=today();if(!(peek(key(d)).cig>0))d=addD(d,-1);let n=0;while(peek(key(d)).cig>0){n++;d=addD(d,-1)}return n};
 const bestStreak=()=>{const ks=Object.keys(S.days).filter(k=>S.days[k].cig>0).sort();let best=0,run=0,prev=null;
   for(const k of ks){const [a,b,c]=k.split('-').map(Number),d=new Date(a,b-1,c);run=prev&&key(addD(prev,1))===k?run+1:1;best=Math.max(best,run);prev=d}return best};
-const stats=()=>{const D=Object.values(S.days);return{bil:D.filter(d=>d.bilan!=null).length,eur:totCig()*S.prix,ser:bestStreak(),
+const stats=()=>{const D=Object.values(S.days);return{svs:(S.souvenirs||[]).length,bil:D.filter(d=>d.bilan!=null).length,eur:totCig()*S.prix,ser:bestStreak(),
   sour:D.reduce((a,d)=>a+(d.sour||0),0),sp:D.reduce((a,d)=>a+d.sport.reduce((x,s)=>x+s.min,0),0),pen:D.reduce((a,d)=>a+d.pens.filter(p=>p.trim()).length,0),moi:D.reduce((a,d)=>a+d.moi.length,0)}};
-const BF={bil:'bilan',eur:'cig',ser:'cig',sour:'sourire',sp:'sport',pen:'pensees',moi:'moi'};
+const BF={svs:'souvenirs',bil:'bilan',eur:'cig',ser:'cig',sour:'sourire',sp:'sport',pen:'pensees',moi:'moi'};
 const vb=()=>on('badges')?BADGES.filter(b=>on(BF[b[3]])):[];
 const checkBadges=()=>{const st=stats();for(const [id,t,,k,g] of vb())if(st[k]>=g&&!S.badges.includes(id)){S.badges.push(id);save();setTimeout(()=>toast('Nouveau badge : '+t),700)}};
 const gauge=(p,c='')=>`<div class="gauge ${c}"><i style="width:${Math.min(100,Math.max(0,p*100))}%"></i></div>`;
@@ -363,7 +372,7 @@ carnet(){
     <p class="sub">Tout est enregistré automatiquement.</p>
   </section>
   <section data-f="souvenir" class="card">
-    <h2>Un souvenir</h2>
+    <h2>Relire une belle pensée</h2>
     <p class="sub" style="margin-top:0">Un jour difficile ? Relis une de tes belles pensées passées.</p>
     ${souv?`<div class="souv"><small>${esc(souv.date)}</small><p>${esc(souv.txt)}</p></div>`:''}
     <button class="ghost" data-act="souv" style="margin-top:12px">${souv?'Un autre souvenir':'Me rappeler un beau moment'}</button>
@@ -505,12 +514,32 @@ reglages(){
   <button class="primary" data-act="tab" data-v="jour">Retour à ma journée</button>`;
 }};
 
+const TONS=['Joyeux','Tendre','Drôle','Émouvant','Fier'];
+let svEdit=null,svOpen=null,svDel=null,svTon=null;
+function svCard(){
+  const L=S.souvenirs.slice().sort((a,b)=>b.cree-a.cree);
+  const e=svEdit&&svEdit!=='new'?L.find(x=>x.id===svEdit):null;
+  const form=svEdit?`<div class="svf" id="svf">
+    <label class="f" for="svT" style="margin-top:0">Un titre</label><input type="text" id="svT" value="${esc(e?e.titre:'')}" placeholder="Ex. : Les vacances à la mer">
+    <label class="f" for="svQ">Quand ?</label><input type="text" id="svQ" value="${esc(e?e.quand:'')}" placeholder="Ex. : été 1998, mon mariage, hier soir…">
+    <label class="f" for="svW">Avec qui ? (facultatif)</label><input type="text" id="svW" value="${esc(e?e.qui:'')}" placeholder="Ex. : avec les enfants">
+    <label class="f" for="svX">Raconte…</label><textarea id="svX" placeholder="Ce qui s'est passé, ce que tu as ressenti, les petits détails dont tu veux te souvenir…">${esc(e?e.txt:'')}</textarea>
+    <label class="f">Ce souvenir est plutôt…</label><div class="chips" id="svTon">${TONS.map(t=>`<button class="chip ${svTon===t?'on':''}" data-act="svton" data-v="${t}">${t}</button>`).join('')}</div>
+    <button class="primary" data-act="svsave">${e?'Enregistrer les modifications':'Garder ce souvenir'}</button>
+    <button class="ghost" data-act="svcancel" style="width:100%;margin-top:8px">Annuler</button><p class="err" id="sverr"></p></div>`
+    :`<button class="primary" data-act="svnew" style="margin-top:0">Raconter un souvenir</button>`;
+  const list=L.length?L.map(s=>{const op=svOpen===s.id;return `<div class="sv"><button class="svh" data-act="svopen" data-v="${s.id}" aria-expanded="${op}"><b>${esc(s.titre||'Sans titre')}</b><small>${esc([s.quand,s.qui,s.ton].filter(Boolean).join(' · '))}</small>${op?'':`<span class="svp">${esc(s.txt)}</span>`}</button>${op?`<p class="svt">${esc(s.txt)}</p><div class="svb"><button class="ghost" data-act="svedit" data-v="${s.id}">Modifier</button><button class="ghost dl" data-act="svdel" data-v="${s.id}">${svDel===s.id?'Confirmer la suppression':'Supprimer'}</button></div>`:''}</div>`}).join(''):'<p class="empty">Tes souvenirs apparaîtront ici.</p>';
+  return `<section data-f="souvenirs" class="card"><h2 class="ht"><img class="ill" src="img/souvenirs.webp" alt="" onerror="this.remove()">Raconte un souvenir</h2>
+    <p class="sub" style="margin:0 0 14px">Un moment heureux, une personne, un voyage… pour le garder précieusement.</p>${form}</section>
+    <section data-f="souvenirs" class="card"><div class="card-h"><h2>Mes souvenirs</h2><span class="pill">${L.length}</span></div>${list}</section>`;
+}
+{const _c=V.carnet;V.carnet=function(){return _c.call(V)+svCard()}}
 function render(){
   const t=today(),isT=key(cur)===key(t);
   $('datenav').style.display=(tab==='semaine'||tab==='reglages')?'none':'flex';
   $('dl').innerHTML=(isT?"Aujourd'hui":key(cur)===key(addD(t,-1))?'Hier':esc(fmt(cur,{weekday:'long'})))+`<small>${esc(fmt(cur,{weekday:'long',day:'numeric',month:'long'}))}</small>`;
   $('nextd').disabled=isT;
-  const vis={jour:1,carnet:on('pensees')||on('libre')||on('souvenir'),sport:on('sport'),semaine:1};
+  const vis={jour:1,carnet:on('pensees')||on('libre')||on('souvenir')||on('souvenirs'),sport:on('sport'),semaine:1};
   if(tab!=='reglages'&&!vis[tab])tab='jour';
   $('datenav').style.display=(tab==='semaine'||tab==='reglages')?'none':'flex';
   $('main').innerHTML=V[tab]();
@@ -577,6 +606,16 @@ document.addEventListener('click',e=>{
   if(a==='ltopen'){if(!$('env').classList.contains('open')){$('env').classList.add('open');$('lt').classList.add('done');$('ltt').textContent='Ta pensée du jour';S.letter=key(today());save()}return}
   if(a==='ltclose'){$('lt').hidden=true;document.body.style.overflow='';S.letter=key(today());save();render();return}
   if(a==='ltshow'){showLetter(true);return}
+  if(a==='svnew'||a==='svedit'){svEdit=a==='svnew'?'new':v;svDel=null;const it=S.souvenirs.find(x=>x.id===v);svTon=it?it.ton||null:null;render();const f=$('svf');if(f){f.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('svT').focus({preventScroll:true}),350)}return}
+  if(a==='svcancel'){svEdit=null;render();return}
+  if(a==='svton'){svTon=svTon===v?null:v;document.querySelectorAll('#svTon .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===svTon));return}
+  if(a==='svsave'){const t=$('svT').value.trim(),q=$('svQ').value.trim(),w=$('svW').value.trim(),x=$('svX').value.trim();
+    if(!x&&!t){$('sverr').textContent='Écris au moins un titre ou quelques mots.';return}
+    let id=svEdit;if(svEdit==='new'){id=Date.now().toString(36);S.souvenirs.push({id,titre:t,quand:q,qui:w,txt:x,ton:svTon,cree:Date.now()})}
+    else{const it=S.souvenirs.find(s=>s.id===svEdit);Object.assign(it,{titre:t,quand:q,qui:w,txt:x,ton:svTon})}
+    save();svEdit=null;svOpen=id;render();toast('Souvenir gardé');return}
+  if(a==='svopen'){svOpen=svOpen===v?null:v;svDel=null;render();return}
+  if(a==='svdel'){if(svDel===v){S.souvenirs=S.souvenirs.filter(s=>s.id!==v);svDel=null;svOpen=null;save();render();toast('Souvenir supprimé')}else{svDel=v;render()}return}
   if(a==='ob'){obs=+v;render();$('ob').scrollTop=0;return}
   if(a==='oball'){FEATS.forEach(x=>S.on[x[0]]=v==='1');save();render();return}
   if(a==='obfin'){S.setup=true;save();tab='jour';render();scrollTo(0,0);toast('Bienvenue !');setTimeout(maybeLetter,900);return}
